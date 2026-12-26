@@ -1,64 +1,150 @@
 import React from 'react';
-import { View, Text, StyleSheet, Platform, TouchableOpacity } from 'react-native';
+import { Platform, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { Feather } from '@expo/vector-icons';
+import { useAuth } from '../context/AuthContext';
+import { t } from '../i18n/translations';
+import { COLORS, RADII } from '../theme/tokens';
+import { CommunityPost } from '../types';
+import { StatusBadge } from './ui';
 
-export default function UpdateCard() {
+export default function UpdateCard({
+  post,
+  onOpenDetail,
+  onToggleReaction,
+  onReport,
+}: {
+  post: CommunityPost;
+  onOpenDetail: (post: CommunityPost) => void;
+  onToggleReaction: (post: CommunityPost) => void;
+  onReport: (post: CommunityPost) => void;
+}) {
+  const { language } = useAuth();
+
   return (
-    <View style={styles.sectionContainer}>
-      <View style={styles.sectionHeader}>
-        <Text style={styles.sectionTitle}>Recent Updates</Text>
-        <View style={styles.tabContainer}>
-          <TouchableOpacity style={[styles.tab, styles.activeTab]}>
-            <Text style={styles.activeTabText}>Recent</Text>
-          </TouchableOpacity>
-          <TouchableOpacity style={styles.tab}>
-            <Text style={styles.tabText}>Hot</Text>
-          </TouchableOpacity>
+    <TouchableOpacity
+      style={[styles.card, post.is_official && styles.officialCard]}
+      onPress={() => onOpenDetail(post)}
+      activeOpacity={0.85}
+    >
+      {post.is_official ? (
+        <View style={styles.officialBanner}>
+          <Feather name="shield" size={12} color="#FFFFFF" style={{ marginRight: 5 }} />
+          <Text style={styles.officialBannerText}>{t(language, 'officialNotice')}</Text>
         </View>
-      </View>
-      
-      <View style={styles.card}>
-        <View style={styles.cardHeader}>
-          <View style={styles.authorInfo}>
-            <View style={styles.avatarPlaceholder}>
-              <Feather name="calendar" size={20} color="#007A5E" />
-            </View>
-            <View>
-              <Text style={styles.authorName}>Abebe Bikila</Text>
-              <Text style={styles.meta}>2h ago • Kebele 14</Text>
-            </View>
+      ) : null}
+
+      <View style={styles.cardHeader}>
+        <View style={styles.authorInfo}>
+          <View style={[styles.avatarPlaceholder, post.is_official && { backgroundColor: COLORS.primary }]}>
+            <Feather
+              name={post.is_official ? 'award' : 'file-text'}
+              size={18}
+              color={post.is_official ? '#FFFFFF' : COLORS.primary}
+            />
           </View>
-          <View style={styles.tag}>
-            <Text style={styles.tagText}>EVENTS</Text>
+          <View style={{ flex: 1 }}>
+            <Text style={styles.authorName} numberOfLines={1}>
+              {post.author.full_name}
+            </Text>
+            <Text style={styles.meta}>
+              {new Date(post.created_at).toLocaleDateString()} • {post.category.replace(/_/g, ' ')}
+            </Text>
           </View>
         </View>
-        
-        <Text style={styles.title}>Monthly Neighborhood Cleanup</Text>
-        <Text style={styles.body}>
-          Let's gather this Saturday at the main square for our community cleaning day. Tools will be provided by the Kebele office.
-        </Text>
+        {post.is_pinned ? <StatusBadge status="ACTIVE" labelOverride="Pinned" /> : null}
       </View>
-    </View>
+
+      <Text style={styles.title}>{post.title}</Text>
+      <Text style={styles.body} numberOfLines={3}>
+        {post.body}
+      </Text>
+
+      <View style={styles.footerRow}>
+        <TouchableOpacity
+          style={[styles.actionBtn, post.user_reacted && styles.actionBtnActive]}
+          onPress={() => onToggleReaction(post)}
+        >
+          <Feather name="thumbs-up" size={14} color={post.user_reacted ? COLORS.primary : COLORS.textMuted} />
+          <Text style={[styles.actionText, post.user_reacted && { color: COLORS.primary }]}>
+            Helpful ({post.reaction_count})
+          </Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity style={styles.actionBtn} onPress={() => onOpenDetail(post)}>
+          <Feather name="message-circle" size={14} color={COLORS.textMuted} />
+          <Text style={styles.actionText}>Notes ({post.comment_count})</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity style={styles.actionBtn} onPress={() => onReport(post)} accessibilityLabel="Report post">
+          <Feather name="flag" size={14} color={COLORS.textLight} />
+        </TouchableOpacity>
+      </View>
+    </TouchableOpacity>
   );
 }
 
 const styles = StyleSheet.create({
-  sectionContainer: { marginTop: 8, paddingHorizontal: 16 },
-  sectionHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 },
-  sectionTitle: { fontSize: 18, fontWeight: 'bold', color: '#111827' },
-  tabContainer: { flexDirection: 'row', backgroundColor: '#F9FAFB', borderRadius: 16, padding: 2 },
-  tab: { paddingHorizontal: 12, paddingVertical: 6, borderRadius: 14 },
-  activeTab: { backgroundColor: '#007A5E' },
-  activeTabText: { color: '#fff', fontSize: 12, fontWeight: '600' },
-  tabText: { color: '#6B7280', fontSize: 12, fontWeight: '600' },
-  card: { backgroundColor: '#fff', borderRadius: 24, padding: 20, borderWidth: 1, borderColor: '#F3F4F6', ...Platform.select({ ios: { shadowColor: '#000', shadowOffset: { width: 0, height: 4}, shadowOpacity: 0.05, shadowRadius: 12 }, android: { elevation: 3 }, default: { boxShadow: '0px 4px 12px rgba(0,0,0,0.05)' }}) },
-  cardHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 16 },
-  authorInfo: { flexDirection: 'row', alignItems: 'center' },
-  avatarPlaceholder: { width: 44, height: 44, borderRadius: 12, backgroundColor: '#ECFDF5', alignItems: 'center', justifyContent: 'center', marginRight: 12 },
-  authorName: { fontSize: 15, fontWeight: 'bold', color: '#111827' },
-  meta: { fontSize: 12, color: '#9CA3AF', marginTop: 2 },
-  tag: { backgroundColor: '#F3F4F6', paddingHorizontal: 10, paddingVertical: 4, borderRadius: 12 },
-  tagText: { fontSize: 10, fontWeight: 'bold', color: '#6B7280', letterSpacing: 0.5 },
-  title: { fontSize: 18, fontWeight: '800', color: '#111827', marginBottom: 8 },
-  body: { fontSize: 15, color: '#4B5563', lineHeight: 22 }
+  card: {
+    backgroundColor: COLORS.surface,
+    borderRadius: RADII.xl,
+    padding: 18,
+    borderWidth: 1,
+    borderColor: COLORS.borderLight,
+    marginBottom: 12,
+    ...Platform.select({
+      ios: { shadowColor: '#000', shadowOffset: { width: 0, height: 3 }, shadowOpacity: 0.05, shadowRadius: 10 },
+      android: { elevation: 2 },
+      default: { boxShadow: '0px 3px 10px rgba(0,0,0,0.05)' } as any,
+    }),
+  },
+  officialCard: {
+    borderColor: COLORS.primary,
+    borderWidth: 1.5,
+  },
+  officialBanner: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    alignSelf: 'flex-start',
+    backgroundColor: COLORS.primary,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    borderRadius: RADII.pill,
+    marginBottom: 10,
+  },
+  officialBannerText: { color: '#FFFFFF', fontSize: 10, fontWeight: '800', letterSpacing: 0.5 },
+  cardHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 12 },
+  authorInfo: { flexDirection: 'row', alignItems: 'center', flex: 1, marginRight: 8 },
+  avatarPlaceholder: {
+    width: 40,
+    height: 40,
+    borderRadius: 12,
+    backgroundColor: COLORS.primaryLight,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 10,
+  },
+  authorName: { fontSize: 14, fontWeight: '700', color: COLORS.text },
+  meta: { fontSize: 11, color: COLORS.textMuted, marginTop: 2 },
+  title: { fontSize: 16, fontWeight: '800', color: COLORS.text, marginBottom: 6 },
+  body: { fontSize: 14, color: COLORS.textSecondary, lineHeight: 20 },
+  footerRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginTop: 14,
+    paddingTop: 12,
+    borderTopWidth: 1,
+    borderTopColor: COLORS.borderLight,
+  },
+  actionBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    borderRadius: RADII.pill,
+    backgroundColor: COLORS.surfaceMuted,
+  },
+  actionBtnActive: { backgroundColor: COLORS.primaryLight },
+  actionText: { fontSize: 12, fontWeight: '700', color: COLORS.textMuted },
 });

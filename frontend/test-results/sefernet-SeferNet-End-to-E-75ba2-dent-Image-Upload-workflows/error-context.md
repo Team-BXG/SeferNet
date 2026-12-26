@@ -1,0 +1,436 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: sefernet.spec.ts >> SeferNet End-to-End Cross-Role Browser Verification >> Guest, Unverified, Admin, Coordinator, Moderator, Resident & Image Upload workflows
+- Location: e2e\sefernet.spec.ts:58:3
+
+# Error details
+
+```
+Test timeout of 120000ms exceeded.
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=f11e6]:
+  - generic [ref=f11e7]:
+    - generic [ref=f11e12]:
+      - generic [ref=f11e13]:
+        - generic:
+          - generic [ref=f11e14]: SEFERNET • NEIGHBORHOOD
+          - generic [ref=f11e16]:
+            - generic [ref=f11e17]: Kebele 14
+            - generic [ref=f11e18]: Bahir Dar
+        - generic [ref=f11e19]:
+          - generic "Open notifications" [active] [ref=f11e20] [cursor=pointer]:
+            - generic [ref=f11e21]: 
+            - generic [ref=f11e22]: "5"
+          - generic "Open profile" [ref=f11e24] [cursor=pointer]: DB
+        - generic [ref=f11e28]:
+          - generic [ref=f11e29]:
+            - generic [ref=f11e30]: Notifications
+            - generic "Close modal" [ref=f11e31] [cursor=pointer]: 
+          - generic [ref=f11e34]:
+            - generic [ref=f11e35]:
+              - generic [ref=f11e36]: 5 unread notification(s)
+              - generic [ref=f11e37] [cursor=pointer]: Mark all read
+            - generic [ref=f11e40]:
+              - generic [ref=f11e41] [cursor=pointer]:
+                - generic [ref=f11e42]:
+                  - generic [ref=f11e43]: SAFETY ALERT
+                  - generic [ref=f11e45]: 12/26/2026
+                - generic [ref=f11e46]: Safety Report Verified
+                - generic [ref=f11e47]: "Your report 'E2E Open Trench Near School' is now VERIFIED (ACTIVE). Note: Verified by Kebele patrol E2E"
+                - generic [ref=f11e48]:
+                  - generic [ref=f11e49]: 
+                  - generic [ref=f11e50]: Tap to open & mark read
+              - generic [ref=f11e51] [cursor=pointer]:
+                - generic [ref=f11e52]:
+                  - generic [ref=f11e53]: COORDINATION
+                  - generic [ref=f11e55]: 12/26/2026
+                - generic [ref=f11e56]: "Edir: E2E Selam Edir Tent Setup"
+                - generic [ref=f11e57]: Kebele 14 Edir Hall — Coordinating neighborhood hospitality volunteers and seating setup.
+                - generic [ref=f11e58]:
+                  - generic [ref=f11e59]: 
+                  - generic [ref=f11e60]: Tap to open & mark read
+              - generic [ref=f11e61] [cursor=pointer]:
+                - generic [ref=f11e62]:
+                  - generic [ref=f11e63]: OFFICIAL ANNOUNCEMENT
+                  - generic [ref=f11e65]: 12/26/2026
+                - generic [ref=f11e66]: "Official Notice: E2E Official Water Tank Maintenance"
+                - generic [ref=f11e67]: "Official Kebele 14 notice: Zone B water tank cleaning runs 2 PM to 4 PM."
+                - generic [ref=f11e68]:
+                  - generic [ref=f11e69]: 
+                  - generic [ref=f11e70]: Tap to open & mark read
+              - generic [ref=f11e71] [cursor=pointer]:
+                - generic [ref=f11e72]:
+                  - generic [ref=f11e73]: OFFICIAL ANNOUNCEMENT
+                  - generic [ref=f11e75]: 12/26/2026
+                - generic [ref=f11e76]: "Official Notice: Water Supply Schedule Update"
+                - generic [ref=f11e77]: Municipal water pumping for Zone A & B is active today until 5:00 PM.
+                - generic [ref=f11e78]:
+                  - generic [ref=f11e79]: 
+                  - generic [ref=f11e80]: Tap to open & mark read
+              - generic [ref=f11e81] [cursor=pointer]:
+                - generic [ref=f11e82]:
+                  - generic [ref=f11e83]: SAFETY ALERT
+                  - generic [ref=f11e85]: 12/26/2026
+                - generic [ref=f11e86]: "Verified Safety Alert: Low-Hanging Power Cable"
+                - generic [ref=f11e87]: Avoid touching poles near Kebele 14 Elementary School Road.
+                - generic [ref=f11e88]:
+                  - generic [ref=f11e89]: 
+                  - generic [ref=f11e90]: Tap to open & mark read
+      - generic [ref=f11e93]:
+        - generic [ref=f11e95]:
+          - generic [ref=f11e96]: 
+          - textbox "Search updates, services, lost items, Edir..." [ref=f11e97]
+        - generic [ref=f11e98]:
+          - generic [ref=f11e99]: Neighborhood Services
+          - generic [ref=f11e100]:
+            - generic [ref=f11e101] [cursor=pointer]:
+              - generic [ref=f11e102]: 
+              - generic [ref=f11e104]: Official Notices
+            - generic [ref=f11e105] [cursor=pointer]:
+              - generic [ref=f11e106]: 
+              - generic [ref=f11e108]: Safety Alerts
+            - generic [ref=f11e109] [cursor=pointer]:
+              - generic [ref=f11e110]: 
+              - generic [ref=f11e112]: Edir & Ekub Hub
+            - generic [ref=f11e113] [cursor=pointer]:
+              - generic [ref=f11e114]: 
+              - generic [ref=f11e116]: Lost & Found
+            - generic [ref=f11e117] [cursor=pointer]:
+              - generic [ref=f11e118]: 
+              - generic [ref=f11e120]: Marketplace
+            - generic [ref=f11e121] [cursor=pointer]:
+              - generic [ref=f11e122]: 
+              - generic [ref=f11e124]: Events
+        - generic [ref=f11e125]:
+          - generic [ref=f11e126]:
+            - generic [ref=f11e127]: Active Safety Advisories
+            - generic [ref=f11e128] [cursor=pointer]: ALL ALERTS
+          - generic [ref=f11e130] [cursor=pointer]:
+            - generic [ref=f11e131]: 
+            - generic [ref=f11e132]:
+              - generic [ref=f11e133]: E2E Open Trench Near School
+              - generic [ref=f11e134]: Elementary School Gate • MEDIUM
+            - generic [ref=f11e135]: Verified
+          - generic [ref=f11e137] [cursor=pointer]:
+            - generic [ref=f11e138]: 
+            - generic [ref=f11e139]:
+              - generic [ref=f11e140]: Broken Streetlight & Open Drainage Cover
+              - generic [ref=f11e141]: Pharmacy Corner, Block 2 • MEDIUM
+            - generic [ref=f11e142]: Unverified
+        - generic [ref=f11e144]:
+          - generic [ref=f11e145]:
+            - generic [ref=f11e146]: Neighborhood Highlights
+            - generic [ref=f11e147] [cursor=pointer]: VIEW ALL
+          - generic [ref=f11e150]:
+            - generic [ref=f11e151] [cursor=pointer]:
+              - generic [ref=f11e152]: UTILITIES INFRASTRUCTURE
+              - generic [ref=f11e154]: Water Supply Schedule Update — Zone A & B
+            - generic [ref=f11e155] [cursor=pointer]:
+              - generic [ref=f11e156]: COMMUNITY ACTIVITIES
+              - generic [ref=f11e158]: Monthly Neighborhood Cleanup
+            - generic [ref=f11e159] [cursor=pointer]:
+              - generic [ref=f11e160]: UTILITIES INFRASTRUCTURE
+              - generic [ref=f11e162]: New Cobblestone Road Project — Block 3 Detour
+            - generic [ref=f11e163] [cursor=pointer]:
+              - generic [ref=f11e164]: GENERAL
+              - generic [ref=f11e166]: Sanitation Truck Arriving on Lower Street
+            - generic [ref=f11e167] [cursor=pointer]:
+              - generic [ref=f11e168]: UTILITIES INFRASTRUCTURE
+              - generic [ref=f11e170]: E2E Official Water Tank Maintenance
+        - generic [ref=f11e171]:
+          - generic [ref=f11e172]:
+            - generic [ref=f11e173]: Upcoming Coordination & Events
+            - generic [ref=f11e174] [cursor=pointer]: OPEN HUB
+          - generic [ref=f11e176]:
+            - generic [ref=f11e178] [cursor=pointer]:
+              - generic [ref=f11e179]:
+                - generic [ref=f11e180]: EDIR
+                - generic [ref=f11e182]: Kebele 14 Edir Hall
+              - generic [ref=f11e183]: E2E Selam Edir Tent Setup
+            - generic [ref=f11e185] [cursor=pointer]:
+              - generic [ref=f11e186]:
+                - generic [ref=f11e187]: CULTURAL GATHERING
+                - generic [ref=f11e189]: Lake Tana Shore Park
+              - generic [ref=f11e190]: Tana Cultural Coffee & Heritage Evening
+            - generic [ref=f11e192] [cursor=pointer]:
+              - generic [ref=f11e193]:
+                - generic [ref=f11e194]: EVENT • CLEANUP
+                - generic [ref=f11e196]: 12/28/2026
+              - generic [ref=f11e197]: Monthly Neighborhood Cleanup & Tree Planting
+            - generic [ref=f11e199] [cursor=pointer]:
+              - generic [ref=f11e200]:
+                - generic [ref=f11e201]: EVENT • MEETING
+                - generic [ref=f11e203]: 12/30/2026
+              - generic [ref=f11e204]: Quarterly Kebele 14 Infrastructure & Water Briefing
+        - generic [ref=f11e205]:
+          - generic [ref=f11e206]:
+            - generic [ref=f11e207]: Community Information
+            - generic [ref=f11e208]:
+              - generic [ref=f11e209] [cursor=pointer]: Recent
+              - generic [ref=f11e211] [cursor=pointer]: Hot
+          - generic [ref=f11e214]:
+            - button "Official Only" [ref=f11e215] [cursor=pointer]
+            - button "All" [ref=f11e217] [cursor=pointer]
+            - button "Utilities & Roads" [ref=f11e219] [cursor=pointer]
+            - button "Activities" [ref=f11e221] [cursor=pointer]
+            - button "Safety" [ref=f11e223] [cursor=pointer]
+            - button "Services" [ref=f11e225] [cursor=pointer]
+            - button "Cultural" [ref=f11e227] [cursor=pointer]
+            - button "General" [ref=f11e229] [cursor=pointer]
+          - generic [ref=f11e231] [cursor=pointer]:
+            - generic [ref=f11e232]:
+              - generic [ref=f11e233]: 
+              - generic [ref=f11e234]: OFFICIAL KEBELE NOTICE
+            - generic [ref=f11e235]:
+              - generic [ref=f11e236]:
+                - generic [ref=f11e237]: 
+                - generic [ref=f11e239]:
+                  - generic [ref=f11e240]: Kebele Admin (Abebe Bikila)
+                  - generic [ref=f11e241]: 12/26/2026 • UTILITIES INFRASTRUCTURE
+              - generic [ref=f11e242]: Pinned
+            - generic [ref=f11e244]: E2E Official Water Tank Maintenance
+            - generic [ref=f11e245]: "Official Kebele 14 notice: Zone B water tank cleaning runs 2 PM to 4 PM."
+            - generic [ref=f11e246]:
+              - generic [ref=f11e247]:
+                - generic [ref=f11e248]: 
+                - generic [ref=f11e249]: Helpful (0)
+              - generic [ref=f11e250]:
+                - generic [ref=f11e251]: 
+                - generic [ref=f11e252]: Notes (0)
+              - generic "Report post" [ref=f11e253]: 
+          - generic [ref=f11e255] [cursor=pointer]:
+            - generic [ref=f11e256]:
+              - generic [ref=f11e257]: 
+              - generic [ref=f11e258]: OFFICIAL KEBELE NOTICE
+            - generic [ref=f11e259]:
+              - generic [ref=f11e260]:
+                - generic [ref=f11e261]: 
+                - generic [ref=f11e263]:
+                  - generic [ref=f11e264]: Kebele Admin (Abebe Bikila)
+                  - generic [ref=f11e265]: 12/26/2026 • UTILITIES INFRASTRUCTURE
+              - generic [ref=f11e266]: Pinned
+            - generic [ref=f11e268]: Water Supply Schedule Update — Zone A & B
+            - generic [ref=f11e269]: "Official notice from Kebele 14 office: Municipal water pumping for Zone A and Zone B is active today from 06:00 AM to 05:00 PM. Please store household reserves and report any burst pipes near the main road immediately."
+            - generic [ref=f11e270]:
+              - generic [ref=f11e271]:
+                - generic [ref=f11e272]: 
+                - generic [ref=f11e273]: Helpful (14)
+              - generic [ref=f11e274]:
+                - generic [ref=f11e275]: 
+                - generic [ref=f11e276]: Notes (2)
+              - generic "Report post" [ref=f11e277]: 
+          - generic [ref=f11e279] [cursor=pointer]:
+            - generic [ref=f11e281]:
+              - generic [ref=f11e282]: 
+              - generic [ref=f11e284]:
+                - generic [ref=f11e285]: Dawit Belay
+                - generic [ref=f11e286]: 12/26/2026 • COMMUNITY ACTIVITIES
+            - generic [ref=f11e287]: Monthly Neighborhood Cleanup
+            - generic [ref=f11e288]: Let's gather this Saturday at 07:30 AM at the main square for our community cleaning day. Shovels, brooms, and gloves will be provided by the Kebele 14 office.
+            - generic [ref=f11e289]:
+              - generic [ref=f11e290]:
+                - generic [ref=f11e291]: 
+                - generic [ref=f11e292]: Helpful (11)
+              - generic [ref=f11e293]:
+                - generic [ref=f11e294]: 
+                - generic [ref=f11e295]: Notes (1)
+              - generic "Report post" [ref=f11e296]: 
+          - generic [ref=f11e298] [cursor=pointer]:
+            - generic [ref=f11e300]:
+              - generic [ref=f11e301]: 
+              - generic [ref=f11e303]:
+                - generic [ref=f11e304]: Tigist Gebre
+                - generic [ref=f11e305]: 12/26/2026 • GENERAL
+            - generic [ref=f11e306]: Sanitation Truck Arriving on Lower Street
+            - generic [ref=f11e307]: The municipal waste collection truck just passed the mosque junction and is heading toward Block 4.
+            - generic [ref=f11e308]:
+              - generic [ref=f11e309]:
+                - generic [ref=f11e310]: 
+                - generic [ref=f11e311]: Helpful (6)
+              - generic [ref=f11e312]:
+                - generic [ref=f11e313]: 
+                - generic [ref=f11e314]: Notes (0)
+              - generic "Report post" [ref=f11e315]: 
+          - generic [ref=f11e317] [cursor=pointer]:
+            - generic [ref=f11e318]:
+              - generic [ref=f11e319]: 
+              - generic [ref=f11e320]: OFFICIAL KEBELE NOTICE
+            - generic [ref=f11e322]:
+              - generic [ref=f11e323]: 
+              - generic [ref=f11e325]:
+                - generic [ref=f11e326]: Kebele Admin (Abebe Bikila)
+                - generic [ref=f11e327]: 12/26/2026 • UTILITIES INFRASTRUCTURE
+            - generic [ref=f11e328]: New Cobblestone Road Project — Block 3 Detour
+            - generic [ref=f11e329]: Cobblestone paving along Block 3 access lane starts Monday morning. Vehicle traffic should use the East Gate route for the next 10 days.
+            - generic [ref=f11e330]:
+              - generic [ref=f11e331]:
+                - generic [ref=f11e332]: 
+                - generic [ref=f11e333]: Helpful (9)
+              - generic [ref=f11e334]:
+                - generic [ref=f11e335]: 
+                - generic [ref=f11e336]: Notes (1)
+              - generic "Report post" [ref=f11e337]: 
+      - generic [ref=f11e339]:
+        - generic "Create neighborhood update or report" [ref=f11e340] [cursor=pointer]: 
+        - generic [ref=f11e342] [cursor=pointer]:
+          - generic [ref=f11e343]:
+            - generic [ref=f11e344]: 
+            - generic [ref=f11e345]:
+              - generic [ref=f11e346]: SeferNet AI
+              - generic [ref=f11e347]: "\"Is there water today?\""
+          - generic [ref=f11e348]: 
+    - generic [ref=f11e353]:
+      - generic [ref=f11e354]:
+        - generic:
+          - generic [ref=f11e355]: SEFERNET • NEIGHBORHOOD
+          - generic [ref=f11e357]:
+            - generic [ref=f11e358]: Kebele 14
+            - generic [ref=f11e359]: Bahir Dar
+        - generic [ref=f11e360]:
+          - generic [ref=f11e361] [cursor=pointer]:
+            - generic [ref=f11e362]: 
+            - generic [ref=f11e363]: "5"
+          - generic [ref=f11e365] [cursor=pointer]: DB
+      - generic [ref=f11e369]:
+        - generic [ref=f11e370]: 
+        - textbox [ref=f11e371]:
+          - /placeholder: Search services, goods, lost items, safety, events...
+      - generic [ref=f11e374]:
+        - button [ref=f11e375] [cursor=pointer]:
+          - generic [ref=f11e376]: Marketplace
+        - button [ref=f11e377] [cursor=pointer]:
+          - generic [ref=f11e378]: Lost & Found
+        - button [ref=f11e379] [cursor=pointer]:
+          - generic [ref=f11e380]: Safety
+        - button [ref=f11e381] [cursor=pointer]:
+          - generic [ref=f11e382]: Events
+        - button [ref=f11e383] [cursor=pointer]:
+          - generic [ref=f11e384]: Unified Search
+      - generic [ref=f11e386]:
+        - generic [ref=f11e387]:
+          - generic [ref=f11e388]:
+            - button [ref=f11e389] [cursor=pointer]:
+              - generic [ref=f11e390]: All
+            - button [ref=f11e391] [cursor=pointer]:
+              - generic [ref=f11e392]: Goods
+            - button [ref=f11e393] [cursor=pointer]:
+              - generic [ref=f11e394]: Services
+            - button [ref=f11e395] [cursor=pointer]:
+              - generic [ref=f11e396]: Newest
+          - generic [ref=f11e397] [cursor=pointer]: + Post Listing
+        - generic [ref=f11e400]: Local classifieds for discovery & neighbor messaging only. No in-app payments or delivery.
+        - generic [ref=f11e401]:
+          - generic [ref=f11e402]:
+            - generic [ref=f11e403] [cursor=pointer]:
+              - generic [ref=f11e404]:
+                - generic [ref=f11e405]: Available
+                - generic [ref=f11e407]: 450 ETB
+              - generic [ref=f11e408]: E2E Fresh Tef Injera Pack
+              - generic [ref=f11e409]: "GOODS • Food & Produce • Pickup: Block 2 Bakery"
+              - generic [ref=f11e410]: Freshly baked pure white tef injera pack.
+            - generic [ref=f11e413]:
+              - generic [ref=f11e414]: "Seller: Tigist Gebre"
+              - generic [ref=f11e416] [cursor=pointer]:
+                - generic [ref=f11e417]: 
+                - generic [ref=f11e418]: Contact Seller
+          - generic [ref=f11e419]:
+            - generic [ref=f11e420] [cursor=pointer]:
+              - generic [ref=f11e421]:
+                - generic [ref=f11e422]: Available
+                - generic [ref=f11e424]: 950 ETB
+              - generic [ref=f11e425]: Fresh Pure White Honey from Gojjam (1 kg)
+              - generic [ref=f11e426]: "GOODS • Food & Produce • Pickup: Block 2 near Bakery"
+              - generic [ref=f11e427]: Harvested this week from Dangila, Gojjam. Available in 1 kg glass jars at Block 2 pickup point.
+            - generic [ref=f11e428]:
+              - generic [ref=f11e429]: "Seller: Tigist Gebre"
+              - generic [ref=f11e431] [cursor=pointer]:
+                - generic [ref=f11e432]: 
+                - generic [ref=f11e433]: Contact Seller
+          - generic [ref=f11e434]:
+            - generic [ref=f11e435] [cursor=pointer]:
+              - generic [ref=f11e436]:
+                - generic [ref=f11e437]: Available
+                - generic [ref=f11e439]: 400 ETB
+              - generic [ref=f11e440]: Licensed Plumbing & Water Tank Installation
+              - generic [ref=f11e441]: "SERVICE • Home Repairs • Pickup: Kebele 14 Service Center"
+              - generic [ref=f11e442]: Same-day pipe leak repairs, solar/water-tank valve installation, and bathroom maintenance across Kebele 14.
+            - generic [ref=f11e443]: "Seller: Dawit Belay"
+    - generic [ref=f11e448]:
+      - generic [ref=f11e449]:
+        - generic:
+          - generic [ref=f11e450]: SEFERNET • NEIGHBORHOOD
+          - generic [ref=f11e452]:
+            - generic [ref=f11e453]: Kebele 14
+            - generic [ref=f11e454]: Bahir Dar
+        - generic [ref=f11e455]:
+          - generic [ref=f11e456] [cursor=pointer]:
+            - generic [ref=f11e457]: 
+            - generic [ref=f11e458]: "5"
+          - generic [ref=f11e460] [cursor=pointer]: DB
+      - generic [ref=f11e463]:
+        - generic [ref=f11e464]:
+          - generic [ref=f11e465]:
+            - generic [ref=f11e466]: Contextual Conversations
+            - generic [ref=f11e467] [cursor=pointer]: + New Chat
+          - generic [ref=f11e471]:
+            - button [ref=f11e472] [cursor=pointer]:
+              - generic [ref=f11e473]: All
+            - button [ref=f11e474] [cursor=pointer]:
+              - generic [ref=f11e475]: General
+            - button [ref=f11e476] [cursor=pointer]:
+              - generic [ref=f11e477]: Marketplace
+            - button [ref=f11e478] [cursor=pointer]:
+              - generic [ref=f11e479]: Security
+            - button [ref=f11e480] [cursor=pointer]:
+              - generic [ref=f11e481]: Lost & Found
+            - button [ref=f11e482] [cursor=pointer]:
+              - generic [ref=f11e483]: Coordination
+            - button [ref=f11e484] [cursor=pointer]:
+              - generic [ref=f11e485]: Social
+        - generic [ref=f11e487]:
+          - generic [ref=f11e488] [cursor=pointer]:
+            - generic [ref=f11e489]: TI
+            - generic [ref=f11e491]:
+              - generic [ref=f11e492]:
+                - generic [ref=f11e493]: Tigist Gebre
+                - generic [ref=f11e494]: 12/26/2026
+              - generic [ref=f11e495]:
+                - generic [ref=f11e496]: MARKETPLACE
+                - generic [ref=f11e498]: "Re: E2E Fresh Tef Injera Pack"
+              - generic [ref=f11e499]: Hello Tigist, can I pick up 2 packs at 5 PM?
+          - generic [ref=f11e501] [cursor=pointer]:
+            - generic [ref=f11e502]: TI
+            - generic [ref=f11e504]:
+              - generic [ref=f11e505]:
+                - generic [ref=f11e506]: Tigist Gebre
+                - generic [ref=f11e507]: 12/26/2026
+              - generic [ref=f11e508]:
+                - generic [ref=f11e509]: MARKETPLACE
+                - generic [ref=f11e511]: "Re: Fresh Pure White Honey from Gojjam (1 kg)"
+              - generic [ref=f11e512]: Hi Tigist, is the Gojjam honey still available for pickup this evening?
+  - generic [ref=f11e514]:
+    - generic "Home" [ref=f11e515] [cursor=pointer]: 
+    - generic "Services and Search" [ref=f11e518] [cursor=pointer]:
+      - generic [ref=f11e519]: 
+      - generic [ref=f11e520]: Services
+    - generic "Submit neighborhood safety alert" [ref=f11e521] [cursor=pointer]:
+      - generic [ref=f11e522]: 
+      - generic [ref=f11e524]: Safety Alert
+    - generic "Edir and Hub" [ref=f11e525] [cursor=pointer]:
+      - generic [ref=f11e526]: 
+      - generic [ref=f11e527]: Edir & Hub
+    - generic "Chats" [ref=f11e528] [cursor=pointer]: 
+    - generic "Profile" [ref=f11e531] [cursor=pointer]:
+      - generic [ref=f11e532]: 
+      - generic [ref=f11e533]: Me
+```

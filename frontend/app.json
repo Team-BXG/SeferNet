@@ -15,14 +15,32 @@
       "**/*"
     ],
     "ios": {
-      "supportsTablet": true
-    },
-    "android": {
-      "adaptiveIcon": {
-        "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+      "supportsTablet": true,
+      "bundleIdentifier": "com.sefernet",
+      "infoPlist": {
+        "NSPhotoLibraryUsageDescription": "SeferNet needs photo library access to attach optional images to safety reports, lost & found reports, marketplace listings, and your profile.",
+        "NSCameraUsageDescription": "SeferNet needs camera access to take optional photos for safety reports, lost & found items, and marketplace listings."
       }
     },
+    "android": {
+      "package": "com.sefernet",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#007A5E"
+      },
+      "permissions": [
+        "android.permission.INTERNET",
+        "android.permission.READ_MEDIA_IMAGES"
+      ]
+    },
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "SeferNet uses your photos to attach images to reports, listings, and your profile."
+        }
+      ]
+    ],
     "web": {
       "favicon": "./assets/favicon.png"
     }

@@ -1,21 +1,51 @@
 import React from 'react';
-import { View, Platform, StyleSheet } from 'react-native';
-import { SafeAreaProvider } from 'react-native-safe-area-context';
-import { StatusBar } from 'expo-status-bar';
+import { Platform, StyleSheet, View } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
+import { StatusBar } from 'expo-status-bar';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { LoadingState } from './src/components/ui';
+import { AuthProvider, useAuth } from './src/context/AuthContext';
 import MainAppTabs from './src/navigation/MainAppTabs';
+import UnverifiedScreen from './src/screens/UnverifiedScreen';
+import WelcomeAuthScreen from './src/screens/WelcomeAuthScreen';
+
+function RootRouter() {
+  const { bootstrapping, user, isVerifiedResident } = useAuth();
+
+  if (bootstrapping) {
+    return (
+      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+        <LoadingState message="Starting SeferNet..." />
+      </View>
+    );
+  }
+
+  if (!user) {
+    return <WelcomeAuthScreen />;
+  }
+
+  if (!isVerifiedResident) {
+    return <UnverifiedScreen />;
+  }
+
+  return (
+    <NavigationContainer>
+      <MainAppTabs />
+    </NavigationContainer>
+  );
+}
 
 export default function App() {
   return (
     <SafeAreaProvider>
-      <View style={styles.webContainer}>
-        <View style={styles.mobileAppWrapper}>
-          <StatusBar style="dark" />
-          <NavigationContainer>
-            <MainAppTabs />
-          </NavigationContainer>
+      <AuthProvider>
+        <View style={styles.webContainer}>
+          <View style={styles.appWrapper}>
+            <StatusBar style="dark" />
+            <RootRouter />
+          </View>
         </View>
-      </View>
+      </AuthProvider>
     </SafeAreaProvider>
   );
 }
@@ -23,18 +53,20 @@ export default function App() {
 const styles = StyleSheet.create({
   webContainer: {
     flex: 1,
-    backgroundColor: Platform.OS === 'web' ? '#e2e8f0' : '#fff',
+    backgroundColor: Platform.OS === 'web' ? '#E5E7EB' : '#FFFFFF',
     alignItems: 'center',
     justifyContent: 'center',
   },
-  mobileAppWrapper: {
+  appWrapper: {
     flex: 1,
     width: '100%',
-    maxWidth: Platform.OS === 'web' ? 420 : '100%',
-    backgroundColor: '#fff',
+    maxWidth: Platform.OS === 'web' ? 1120 : '100%',
+    backgroundColor: '#FFFFFF',
     overflow: 'hidden',
-    ...(Platform.OS === 'web' ? {
-      boxShadow: '0px 4px 24px rgba(0,0,0,0.1)',
-    } : {})
-  }
+    ...(Platform.OS === 'web'
+      ? {
+          boxShadow: '0px 6px 28px rgba(0,0,0,0.08)',
+        }
+      : {}),
+  },
 });

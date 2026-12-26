@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: sefernet-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: sefernet
+      POSTGRES_PASSWORD: sefernet_dev_password
+      POSTGRES_DB: sefernet
+    ports:
+      - "5432:5432"
+    volumes:
+      - sefernet_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sefernet -d sefernet"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  sefernet_pgdata:
